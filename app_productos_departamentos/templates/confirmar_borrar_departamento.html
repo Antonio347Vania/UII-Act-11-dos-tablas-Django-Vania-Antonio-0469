@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block titulo %}Eliminar Departamento | Backend Soriana{% endblock %}
+{% block contenido %}
+<h2>¿Seguro que quieres borrar "{{ departamento.nombre_departamento }}"?</h2>
+<p>Esta acción eliminará también los productos asociados (si hay).</p>
+<form method="post">
+  {% csrf_token %}
+  <div class="actions">
+    <button type="submit" class="btn btn-danger">Sí, borrar</button>
+    <a href="{% url 'app:departamentos_list' %}" class="btn">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ producto.nombre_producto }} | Backend Soriana{% endblock %}
+{% block contenido %}
+<article class="product-detail">
+  <div class="product-banner">
+    {% if producto.imagen %}
+    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre_producto }}" class="detail-photo">
+    {% else %}
+    <div class="detail-placeholder">📦</div>
+    {% endif %}
+    <div class="product-info">
+      <h1>{{ producto.nombre_producto }}</h1>
+      <h3>Departamento: {{ producto.id_departamento.nombre_departamento }}</h3>
+      <p>{{ producto.descripcion_producto }}</p>
+      <p><strong>Precio:</strong> ${{ producto.precio }}</p>
+      <p><strong>Stock:</strong> {{ producto.stock_disponible }}</p>
+      {% if producto.fecha_caducidad %}
+      <p><strong>Caducidad:</strong> {{ producto.fecha_caducidad }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="detail-actions">
+    <a href="{% url 'app:editar_producto' producto.id_productos %}" class="btn btn-secondary">✏ Editar</a>
+    <a href="{% url 'app:borrar_producto' producto.id_productos %}" class="btn btn-danger">🗑 Borrar</a>
+  </div>
+</article>
+{% endblock %}

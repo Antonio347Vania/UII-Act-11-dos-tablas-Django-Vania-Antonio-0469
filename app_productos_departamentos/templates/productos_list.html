@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block titulo %}Productos | Backend Soriana{% endblock %}
+{% block contenido %}
+<div class="page-header">
+  <h2>Productos</h2>
+  <a href="{% url 'app:crear_producto' %}" class="btn btn-primary">+ Agregar Producto</a>
+</div>
+
+<ul class="product-grid">
+  {% for producto in productos %}
+  <li class="product-card">
+    <a href="{% url 'app:detalle_producto' producto.id_productos %}">
+      {% if producto.imagen %}
+      <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre_producto }}" class="product-img">
+      {% else %}
+      <div class="product-placeholder">📦</div>
+      {% endif %}
+      <h3>{{ producto.nombre_producto }}</h3>
+      <p class="price">${{ producto.precio }}</p>
+      <p class="dept">{{ producto.id_departamento.nombre_departamento }}</p>
+    </a>
+    <div class="card-actions">
+      <a href="{% url 'app:editar_producto' producto.id_productos %}" class="btn btn-secondary">Editar</a>
+      <a href="{% url 'app:borrar_producto' producto.id_productos %}" class="btn btn-danger">Borrar</a>
+    </div>
+  </li>
+  {% empty %}
+  <li>No hay productos registrados.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
