@@ -70,14 +70,16 @@ body {
     font-weight: 700;
 }
 
-/* --- BOTONES --- */
+/* --- BOTONES GENERALES --- */
 .btn {
     padding: 0.6rem 1.2rem;
+    border: none; /* Quitamos el borde por defecto */
     border-radius: 8px;
     text-decoration: none;
     display: inline-block;
     font-weight: 600;
     transition: all 0.3s ease;
+    cursor: pointer; /* Indicador de clickeable */
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
 }
 
@@ -88,51 +90,111 @@ body {
 
 .btn-primary:hover {
     background: #5848e3;
+    transform: translateY(-1px); /* Pequeño efecto hover */
 }
 
-/* --- TARJETAS DE PROVEEDORES --- */
-.product-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.5rem;
-    list-style: none;
-    padding: 0;
-}
-
-.product-card {
+/* --- TABLA DE PRODUCTOS --- */
+.table-container {
     background: #fff;
     border-radius: 12px;
-    overflow: hidden;
-    width: 270px;
-    text-align: center;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow-x: auto; /* Permite desplazamiento horizontal en pantallas pequeñas */
+    padding: 1rem;
 }
 
-.product-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
-}
-
-.product-img {
+table {
     width: 100%;
-    height: 180px;
-    object-fit: contain;
-    background-color: #fafafa;
-    padding: 0.8rem;
+    border-collapse: collapse;
+    min-width: 900px; /* Ancho mínimo para la tabla */
+    text-align: left;
 }
 
-.product-card h3 {
-    margin-top: 0.8rem;
-    font-size: 1.1rem;
-    color: #111827;
+thead {
+    background: #6c63ff;
+    color: #fff;
 }
 
-.price, .phone {
-    color: #555;
+thead th {
+    padding: 1rem;
+    text-transform: uppercase;
     font-size: 0.9rem;
-    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+    border-bottom: 3px solid #5a53e6;
+}
+
+tbody tr {
+    border-bottom: 1px solid #eaeaea;
+    transition: background 0.25s ease;
+}
+
+tbody tr:hover {
+    background: #f3f1ff;
+}
+
+tbody td {
+    padding: 1rem;
+    color: #333;
+    font-size: 0.95rem;
+    vertical-align: middle;
+}
+
+/* Estilos específicos para la imagen en la tabla */
+.product-table-img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain; /* Para que la imagen se adapte sin cortarse */
+    border-radius: 8px;
+    background: #f9f9f9;
+    padding: 5px;
+    border: 1px solid #eee; /* Un borde suave */
+}
+
+/* Placeholder para la imagen en la tabla (si no hay imagen) */
+.product-placeholder-small {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    font-size: 2rem; /* Tamaño del icono */
+    color: #888;
+    border: 1px dashed #ccc;
+}
+
+/* --- ACCIONES EN TABLA --- */
+td.actions {
+    text-align: center;
+    white-space: nowrap; /* Evita que los botones se envuelvan */
+}
+
+.actions .btn {
+    margin: 0 0.3rem;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    box-shadow: none; /* Quitamos la sombra para un look más "plano" en la tabla */
+}
+
+.btn-edit {
+    background: #00c4a7; /* Verde Aqua */
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #00a88f;
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background: #e64a19; /* Naranja rojizo */
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #d84315;
+    transform: translateY(-1px);
 }
 
 /* --- PIE DE PÁGINA --- */
@@ -152,9 +214,30 @@ body {
         gap: 0.5rem;
         text-align: center;
     }
-
-    .product-card {
-        width: 100%;
-        max-width: 300px;
+    
+    .main-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
     }
+
+    .main-nav a {
+        margin: 0 0.5rem; /* Ajusta el margen para pantallas pequeñas */
+    }
+
+    /* La tabla ya tiene overflow-x: auto, lo que la hace desplazable horizontalmente */
+    /* No es necesario un min-width específico aquí si el overflow ya funciona bien,
+       aunque min-width en la tabla puede ser útil para definir el punto de corte. */
+}
+
+/* Eliminamos los estilos de la cuadrícula de productos que ya no se usan */
+.product-grid,
+.product-card,
+.product-img,
+.product-placeholder,
+.price,
+.dept,
+.card-actions {
+    display: none; /* Estos selectores no deben afectar la nueva estructura de tabla */
 }
