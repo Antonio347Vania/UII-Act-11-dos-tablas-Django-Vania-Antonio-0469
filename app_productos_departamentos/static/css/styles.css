@@ -231,13 +231,140 @@ td.actions {
        aunque min-width en la tabla puede ser útil para definir el punto de corte. */
 }
 
-/* Eliminamos los estilos de la cuadrícula de productos que ya no se usan */
+/* Eliminamos los estilos de las estructuras de lista antiguas que ya no se usan (productos y departamentos) */
 .product-grid,
 .product-card,
 .product-img,
 .product-placeholder,
 .price,
 .dept,
-.card-actions {
-    display: none; /* Estos selectores no deben afectar la nueva estructura de tabla */
+.card-actions, /* Esta clase la mantenemos global, pero los botones de tabla usan td.actions .btn */
+.dept-list, /* Antiguo contenedor ul para departamentos */
+.dept-card { /* Antiguo contenedor li para departamentos */
+    display: none;
+}
+
+/* --- ESTILOS PARA FORMULARIOS (NUEVO) --- */
+.form-styled {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    max-width: 600px; /* Ancho máximo para el formulario */
+    margin: 2rem auto; /* Centrar el formulario y darle espacio */
+}
+
+.form-styled p {
+    margin-bottom: 1.2rem; /* Espacio entre cada campo del formulario */
+}
+
+.form-styled label {
+    display: block; /* Cada label en su propia línea */
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #2c2c2c;
+    font-size: 1rem;
+}
+
+.form-styled input[type="text"],
+.form-styled input[type="number"],
+.form-styled input[type="email"],
+.form-styled input[type="password"],
+.form-styled input[type="date"],
+.form-styled input[type="file"], /* Para el campo de imagen */
+.form-styled select,
+.form-styled textarea {
+    width: 100%; /* Ocupar todo el ancho disponible */
+    padding: 0.8rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #333;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-styled input[type="file"] {
+    padding: 0.6rem 1rem; /* Ajuste para el campo de archivo */
+}
+
+.form-styled input[type="text"]:focus,
+.form-styled input[type="number"]:focus,
+.form-styled input[type="email"]:focus,
+.form-styled input[type="password"]:focus,
+.form-styled input[type="date"]:focus,
+.form-styled select:focus,
+.form-styled textarea:focus {
+    border-color: #6c63ff;
+    outline: none; /* Quitar el contorno por defecto del navegador */
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2); /* Sombra suave al enfocar */
+}
+
+.form-styled textarea {
+    resize: vertical; /* Permitir redimensionar verticalmente */
+    min-height: 100px;
+}
+
+/* Estilos para errores de formulario (si Django los maneja así) */
+.form-styled .errorlist {
+    color: #e64a19;
+    list-style-type: none;
+    padding-left: 0;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.form-styled .helptext {
+    font-size: 0.85rem;
+    color: #777;
+    margin-top: 0.3rem;
+    display: block; /* Para que ocupe su propia línea */
+}
+
+/* Ajuste para el div de acciones dentro del formulario */
+.form-styled .actions {
+    margin-top: 2rem;
+    text-align: right; /* Alinear los botones a la derecha */
+}
+
+.form-styled .actions .btn {
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15); /* Restaurar sombra para botones en form */
+}
+
+/* Estilos para el texto de confirmación al borrar */
+.main-content h2 + p { /* Selecciona un <p> que viene inmediatamente después de un <h2> */
+    margin-bottom: 1.5rem;
+    color: #555;
+    font-size: 1rem;
+}
+
+/* Ajustes para los botones de confirmación de borrado */
+.main-content form .actions {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.main-content form .actions .btn {
+    margin: 0 0.8rem;
+    padding: 0.8rem 1.8rem;
+    font-size: 1rem;
+}
+
+.main-content form .actions .btn.btn-danger {
+    background: #e64a19;
+}
+
+.main-content form .actions .btn.btn-danger:hover {
+    background: #d84315;
+}
+
+.main-content form .actions .btn:not(.btn-danger) {
+    background: #f0f0f0;
+    color: #555;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.main-content form .actions .btn:not(.btn-danger):hover {
+    background: #e0e0e0;
+    color: #333;
 }

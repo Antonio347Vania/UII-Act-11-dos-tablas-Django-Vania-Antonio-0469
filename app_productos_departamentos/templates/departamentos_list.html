@@ -6,18 +6,31 @@
   <a href="{% url 'app:crear_departamento' %}" class="btn btn-primary">+ Agregar Departamento</a>
 </div>
 
-<ul class="dept-list">
-  {% for depto in departamentos %}
-  <li class="dept-card">
-    <h3>{{ depto.nombre_departamento }}</h3>
-    <p>{{ depto.descripcion|default:"—" }}</p>
-    <div class="card-actions">
-      <a href="{% url 'app:editar_departamento' depto.id_departamento %}" class="btn btn-secondary">Editar</a>
-      <a href="{% url 'app:borrar_departamento' depto.id_departamento %}" class="btn btn-danger">Borrar</a>
-    </div>
-  </li>
-  {% empty %}
-  <li>No hay departamentos.</li>
-  {% endfor %}
-</ul>
+<div class="table-container"> {# Reutilizamos el mismo contenedor para la tabla #}
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre del Departamento</th>
+        <th>Descripción</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for depto in departamentos %}
+      <tr>
+        <td><a href="{% url 'app:editar_departamento' depto.id_departamento %}">{{ depto.nombre_departamento }}</a></td>
+        <td>{{ depto.descripcion|default:"—" }}</td>
+        <td class="actions">
+          <a href="{% url 'app:editar_departamento' depto.id_departamento %}" class="btn btn-edit">Editar</a>
+          <a href="{% url 'app:borrar_departamento' depto.id_departamento %}" class="btn btn-delete">Borrar</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="3">No hay departamentos registrados.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
 {% endblock %}
