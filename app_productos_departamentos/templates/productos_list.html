@@ -6,49 +6,26 @@
   <a href="{% url 'app:crear_producto' %}" class="btn btn-primary">+ Agregar Producto</a>
 </div>
 
-<div class="table-container">
-  <table>
-    <thead>
-      <tr>
-        <th></th> {# Columna para la imagen #}
-        <th>ID</th> {# Nuevo: ID del producto #}
-        <th>Nombre Producto</th>
-        <th>Descripción</th> {# Nuevo: Descripción del producto #}
-        <th>Precio</th>
-        <th>Stock</th> {# Nuevo: Stock disponible #}
-        <th>Fecha Caducidad</th> {# Nueva columna para la fecha de caducidad #}
-        <th>Departamento</th>
-        <th>Acciones</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for producto in productos %}
-      <tr>
-        <td>
-          {% if producto.imagen %}
-          <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre_producto }}" class="product-table-img">
-          {% else %}
-          <div class="product-placeholder-small">📦</div>
-          {% endif %}
-        </td>
-        <td>{{ producto.id_productos }}</td> {# Datos: ID del producto #}
-        <td><a href="{% url 'app:detalle_producto' producto.id_productos %}">{{ producto.nombre_producto }}</a></td>
-        <td>{{ producto.descripcion_producto|default:"—" }}</td> {# Datos: Descripción del producto #}
-        <td>${{ producto.precio }}</td>
-        <td>{{ producto.stock_disponible }}</td> {# Datos: Stock disponible #}
-        <td>{{ producto.fecha_caducidad|default:"N/A" }}</td> {# Datos: Fecha de caducidad #}
-        <td>{{ producto.id_departamento.nombre_departamento }}</td>
-        <td class="actions">
-          <a href="{% url 'app:editar_producto' producto.id_productos %}" class="btn btn-edit">Editar</a>
-          <a href="{% url 'app:borrar_producto' producto.id_productos %}" class="btn btn-delete">Borrar</a>
-        </td>
-      </tr>
-      {% empty %}
-      <tr>
-        <td colspan="9">No hay productos registrados.</td> {# Colspan ajustado a 9 columnas #}
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
+<ul class="product-grid">
+  {% for producto in productos %}
+  <li class="product-card">
+    <a href="{% url 'app:detalle_producto' producto.id_productos %}">
+      {% if producto.imagen %}
+      <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre_producto }}" class="product-img">
+      {% else %}
+      <div class="product-placeholder">📦</div>
+      {% endif %}
+      <h3>{{ producto.nombre_producto }}</h3>
+      <p class="price">${{ producto.precio }}</p>
+      <p class="dept">{{ producto.id_departamento.nombre_departamento }}</p>
+    </a>
+    <div class="card-actions">
+      <a href="{% url 'app:editar_producto' producto.id_productos %}" class="btn btn-secondary">Editar</a>
+      <a href="{% url 'app:borrar_producto' producto.id_productos %}" class="btn btn-danger">Borrar</a>
+    </div>
+  </li>
+  {% empty %}
+  <li>No hay productos registrados.</li>
+  {% endfor %}
+</ul>
 {% endblock %}
